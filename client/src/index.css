@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(0, 0%, 10%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(120, 60%, 45%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 18%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 18%);
+  --muted-foreground: hsl(0, 0%, 40%);
+  --accent: hsl(0, 0%, 18%);
+  --accent-foreground: hsl(120, 60%, 45%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 18%);
+  --input: hsl(0, 0%, 18%);
+  --ring: hsl(120, 60%, 45%);
+  --chart-1: hsl(120, 60%, 45%);
+  --chart-2: hsl(160, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(0, 0%, 10%);
+  --sidebar-foreground: hsl(0, 0%, 100%);
+  --sidebar-primary: hsl(120, 60%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 0%);
+  --sidebar-accent: hsl(0, 0%, 18%);
+  --sidebar-accent-foreground: hsl(120, 60%, 45%);
+  --sidebar-border: hsl(0, 0%, 18%);
+  --sidebar-ring: hsl(120, 60%, 45%);
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  
+  /* L8ly specific colors */
+  --l8ly-green: hsl(120, 60%, 45%);
+  --l8ly-dark: hsl(0, 0%, 10%);
+  --l8ly-darker: hsl(0, 0%, 6%);
+  --l8ly-grey: hsl(0, 0%, 18%);
+  --l8ly-light-grey: hsl(0, 0%, 40%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(0, 0%, 10%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(120, 60%, 45%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 18%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 18%);
+  --muted-foreground: hsl(0, 0%, 40%);
+  --accent: hsl(0, 0%, 18%);
+  --accent-foreground: hsl(120, 60%, 45%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 18%);
+  --input: hsl(0, 0%, 18%);
+  --ring: hsl(120, 60%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-black text-white;
+  }
+}
+
+/* L8ly specific styles */
+.l8ly-green {
+  color: #26bf40;
+}
+
+.bg-l8ly-green {
+  background-color: #26bf40;
+}
+
+.border-l8ly-green {
+  border-color: #26bf40;
+}
+
+.bg-l8ly-dark {
+  background-color: #1a1a1a;
+}
+
+.bg-l8ly-darker {
+  background-color: #0f0f0f;
+}
+
+.bg-l8ly-grey {
+  background-color: #2d2d2d;
+}
+
+.text-l8ly-light-grey {
+  color: #666666;
+}
+
+.border-l8ly-grey {
+  border-color: #2d2d2d;
+}
+
+.border-l8ly-light-grey {
+  border-color: #666666;
+}
+
+.message-area {
+  height: calc(100vh - 180px);
+}
+
+.message-bubble {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.admin-table {
+  max-height: 60vh;
+  overflow-y: auto;
+}
