@@ -8,6 +8,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { socketManager } from "@/lib/socket";
 import type { User, Message } from "@shared/schema";
 import AdminPanel from "./admin-panel";
+import ProfileSettings from "./profile-settings";
 
 interface ChatInterfaceProps {
   user: User;
@@ -16,6 +17,7 @@ interface ChatInterfaceProps {
 export default function ChatInterface({ user }: ChatInterfaceProps) {
   const [messageText, setMessageText] = useState("");
   const [showAdminPanel, setShowAdminPanel] = useState(false);
+  const [showProfileSettings, setShowProfileSettings] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isConnected, setIsConnected] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -130,9 +132,31 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
           </span>
         </div>
         <div className="flex items-center space-x-4">
-          <span className="text-l8ly-light-grey text-sm" data-testid="text-current-user">
-            @{user.username}
-          </span>
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-l8ly-grey rounded-full flex items-center justify-center overflow-hidden">
+              {user.avatarUrl ? (
+                <img 
+                  src={user.avatarUrl} 
+                  alt="Your avatar" 
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-white text-sm font-medium">
+                  {user.username.charAt(0).toUpperCase()}
+                </span>
+              )}
+            </div>
+            <span className="text-l8ly-light-grey text-sm" data-testid="text-current-user">
+              @{user.username}
+            </span>
+          </div>
+          <Button
+            onClick={() => setShowProfileSettings(true)}
+            className="bg-l8ly-grey hover:bg-l8ly-light-grey text-white px-3 py-1 text-sm"
+            data-testid="button-profile-settings"
+          >
+            Profile
+          </Button>
           {user.role === "admin" && (
             <Button
               onClick={() => setShowAdminPanel(true)}
@@ -158,28 +182,43 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
           {messages.map((message) => (
             <div
               key={message.id}
-              className={`message-bubble p-3 bg-l8ly-grey rounded-lg border-l-4 ${
-                message.isAdmin ? "border-l8ly-green" : "border-l8ly-light-grey"
-              }`}
+              className="message-bubble p-3 bg-l8ly-grey rounded-lg border-l-4"
+              style={{ borderLeftColor: message.accentColor }}
               data-testid={`message-${message.id}`}
             >
-              <div className="flex justify-between items-start mb-1">
-                <span
-                  className={`font-medium ${
-                    message.isAdmin ? "text-l8ly-green" : "text-white"
-                  }`}
-                  data-testid={`text-username-${message.id}`}
-                >
-                  {message.username}
-                  {message.isAdmin && " (Admin)"}
-                </span>
-                <span className="text-xs text-l8ly-light-grey" data-testid={`text-timestamp-${message.id}`}>
-                  {formatTime(message.timestamp)}
-                </span>
+              <div className="flex items-start space-x-3">
+                <div className="w-10 h-10 bg-l8ly-dark rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
+                  {message.avatarUrl ? (
+                    <img 
+                      src={message.avatarUrl} 
+                      alt={`${message.username}'s avatar`} 
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-white text-sm font-medium">
+                      {message.username.charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex justify-between items-start mb-1">
+                    <span
+                      className="font-medium"
+                      style={{ color: message.accentColor }}
+                      data-testid={`text-username-${message.id}`}
+                    >
+                      {message.username}
+                      {message.isAdmin && " (Admin)"}
+                    </span>
+                    <span className="text-xs text-l8ly-light-grey" data-testid={`text-timestamp-${message.id}`}>
+                      {formatTime(message.timestamp)}
+                    </span>
+                  </div>
+                  <p className="text-gray-200 break-words" data-testid={`text-message-${message.id}`}>
+                    {message.text}
+                  </p>
+                </div>
               </div>
-              <p className="text-gray-200" data-testid={`text-message-${message.id}`}>
-                {message.text}
-              </p>
             </div>
           ))}
           <div ref={messagesEndRef} />
@@ -213,6 +252,14 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
         <AdminPanel
           isOpen={showAdminPanel}
           onClose={() => setShowAdminPanel(false)}
+        />
+      )}
+
+      {showProfileSettings && (
+        <ProfileSettings
+          isOpen={showProfileSettings}
+          onClose={() => setShowProfileSettings(false)}
+          user={user}
         />
       )}
     </div>

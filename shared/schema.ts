@@ -9,6 +9,8 @@ export const users = pgTable("users", {
   email: varchar("email", { length: 255 }).notNull().unique(),
   password: text("password").notNull(),
   role: varchar("role", { length: 20 }).notNull().default("user"),
+  avatarUrl: varchar("avatar_url", { length: 500 }),
+  accentColor: varchar("accent_color", { length: 7 }).default("#26bf40"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -19,12 +21,18 @@ export const insertUserSchema = createInsertSchema(users).pick({
   role: true,
 });
 
+export const updateProfileSchema = z.object({
+  avatarUrl: z.string().url().optional(),
+  accentColor: z.string().regex(/^#[0-9A-F]{6}$/i, "Invalid hex color").optional(),
+});
+
 export const loginSchema = z.object({
   emailOrUsername: z.string().min(1, "Email or username is required"),
   password: z.string().min(1, "Password is required"),
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpdateProfile = z.infer<typeof updateProfileSchema>;
 export type User = typeof users.$inferSelect;
 export type LoginRequest = z.infer<typeof loginSchema>;
 
@@ -35,4 +43,6 @@ export type Message = {
   text: string;
   timestamp: string;
   isAdmin: boolean;
+  avatarUrl?: string;
+  accentColor: string;
 };

@@ -7,6 +7,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Serve static files for avatars
+app.use('/avatars', express.static('public/avatars'));
+
 // Configure session middleware
 app.use(session({
   secret: process.env.SESSION_SECRET || "l8ly-secret-key-2024",

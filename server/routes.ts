@@ -2,10 +2,12 @@ import type { Express, Request } from "express";
 import { createServer, type Server } from "http";
 import { Server as SocketIOServer } from "socket.io";
 import { storage } from "./storage";
-import { insertUserSchema, loginSchema } from "@shared/schema";
+import { insertUserSchema, loginSchema, updateProfileSchema } from "@shared/schema";
 import type { Message } from "@shared/schema";
 import fs from "fs/promises";
 import path from "path";
+import multer from "multer";
+import { nanoid } from "nanoid";
 
 // Extend Request type to include session
 declare module 'express-session' {
@@ -48,6 +50,39 @@ async function readMessagesFromFile(): Promise<Message[]> {
 async function writeMessagesToFile(messages: Message[]) {
   await fs.writeFile(messagesFilePath, JSON.stringify(messages, null, 2));
 }
+
+// Configure multer for avatar uploads
+const storage_multer = multer.diskStorage({
+  destination: async (req, file, cb) => {
+    const uploadDir = path.join(process.cwd(), 'public', 'avatars');
+    try {
+      await fs.mkdir(uploadDir, { recursive: true });
+    } catch (error) {
+      console.error('Failed to create upload directory:', error);
+    }
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const fileExtension = path.extname(file.originalname);
+    const fileName = `${nanoid()}_${Date.now()}${fileExtension}`;
+    cb(null, fileName);
+  }
+});
+
+const upload = multer({
+  storage: storage_multer,
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB limit
+  },
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only image files are allowed'));
+    }
+  }
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize messages file and seed default users on startup
@@ -158,8 +193,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
       id: user.id,
       username: user.username,
       email: user.email,
-      role: user.role
+      role: user.role,
+      avatarUrl: user.avatarUrl,
+      accentColor: user.accentColor
     });
+  });
+
+  app.patch("/api/auth/profile", async (req: AuthenticatedRequest, res) => {
+    if (!req.session.userId) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+
+    try {
+      const profileData = updateProfileSchema.parse(req.body);
+      const updatedUser = await storage.updateUserProfile(req.session.userId, profileData);
+      
+      res.json({
+        id: updatedUser.id,
+        username: updatedUser.username,
+        email: updatedUser.email,
+        role: updatedUser.role,
+        avatarUrl: updatedUser.avatarUrl,
+        accentColor: updatedUser.accentColor
+      });
+    } catch (error) {
+      console.error("Profile update error:", error);
+      res.status(400).json({ message: "Invalid profile data" });
+    }
+  });
+
+  // Avatar upload route
+  app.post("/api/auth/avatar", upload.single('avatar'), async (req: AuthenticatedRequest, res) => {
+    if (!req.session.userId) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ message: "No file uploaded" });
+    }
+
+    try {
+      const avatarUrl = `/avatars/${req.file.filename}`;
+      const updatedUser = await storage.updateUserProfile(req.session.userId, { avatarUrl });
+      
+      res.json({
+        avatarUrl: updatedUser.avatarUrl,
+        message: "Avatar updated successfully"
+      });
+    } catch (error) {
+      console.error("Avatar upload error:", error);
+      res.status(500).json({ message: "Failed to update avatar" });
+    }
   });
 
   // Message routes
@@ -188,7 +272,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       username: user.username,
       text: text.trim(),
       timestamp: new Date().toISOString(),
-      isAdmin: user.role === "admin"
+      isAdmin: user.role === "admin",
+      avatarUrl: user.avatarUrl,
+      accentColor: user.accentColor || "#26bf40"
     };
 
     // Read current messages, add new message, and save

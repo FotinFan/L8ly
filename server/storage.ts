@@ -1,4 +1,4 @@
-import { users, type User, type InsertUser } from "@shared/schema";
+import { users, type User, type InsertUser, type UpdateProfile } from "@shared/schema";
 import { db } from "./db";
 import { eq, or } from "drizzle-orm";
 import type { Message } from "@shared/schema";
@@ -10,6 +10,7 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   getUserByEmailOrUsername(emailOrUsername: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUserProfile(id: number, profile: UpdateProfile): Promise<User>;
   getAllUsers(): Promise<User[]>;
   
   // Message operations (in-memory)
@@ -49,6 +50,15 @@ export class DatabaseStorage implements IStorage {
       .values(insertUser)
       .returning();
     return user;
+  }
+
+  async updateUserProfile(id: number, profile: UpdateProfile): Promise<User> {
+    const [updatedUser] = await db
+      .update(users)
+      .set(profile)
+      .where(eq(users.id, id))
+      .returning();
+    return updatedUser;
   }
 
   async getAllUsers(): Promise<User[]> {

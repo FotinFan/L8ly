@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "1755445118433",
+    "username": "IAdmin",
+    "text": "hey",
+    "timestamp": "2025-08-17T15:38:38.433Z",
+    "isAdmin": true
+  },
+  {
+    "id": "1755445144898",
+    "username": "IAdmin",
+    "text": "yo",
+    "timestamp": "2025-08-17T15:39:04.898Z",
+    "isAdmin": true
+  },
+  {
+    "id": "1755445215237",
+    "username": "IAdmin",
+    "text": "hey",
+    "timestamp": "2025-08-17T15:40:15.237Z",
+    "isAdmin": true
+  },
+  {
+    "id": "1755445217301",
+    "username": "IAdmin",
+    "text": "hey",
+    "timestamp": "2025-08-17T15:40:17.301Z",
+    "isAdmin": true
+  },
+  {
+    "id": "1755445219207",
+    "username": "IAdmin",
+    "text": "hey",
+    "timestamp": "2025-08-17T15:40:19.207Z",
+    "isAdmin": true
+  }
+]
