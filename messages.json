@@ -33,5 +33,50 @@
     "text": "hey",
     "timestamp": "2025-08-17T15:40:19.207Z",
     "isAdmin": true
+  },
+  {
+    "id": "1755445723276",
+    "username": "IAdmin",
+    "text": "hey",
+    "timestamp": "2025-08-17T15:48:43.276Z",
+    "isAdmin": true,
+    "avatarUrl": "/avatars/bYj1HGyBOeBhs4QrHkdMU_1755445714090.jpg",
+    "accentColor": "#26bf40"
+  },
+  {
+    "id": "1755445728161",
+    "username": "IAdmin",
+    "text": "test?",
+    "timestamp": "2025-08-17T15:48:48.161Z",
+    "isAdmin": true,
+    "avatarUrl": "/avatars/bYj1HGyBOeBhs4QrHkdMU_1755445714090.jpg",
+    "accentColor": "#26bf40"
+  },
+  {
+    "id": "1755445730231",
+    "username": "IAdmin",
+    "text": "cool",
+    "timestamp": "2025-08-17T15:48:50.231Z",
+    "isAdmin": true,
+    "avatarUrl": "/avatars/bYj1HGyBOeBhs4QrHkdMU_1755445714090.jpg",
+    "accentColor": "#26bf40"
+  },
+  {
+    "id": "1755445739297",
+    "username": "IAdmin",
+    "text": "yo",
+    "timestamp": "2025-08-17T15:48:59.297Z",
+    "isAdmin": true,
+    "avatarUrl": "/avatars/bYj1HGyBOeBhs4QrHkdMU_1755445714090.jpg",
+    "accentColor": "#eb4d4b"
+  },
+  {
+    "id": "1755445746434",
+    "username": "IAdmin",
+    "text": "oh that's cool",
+    "timestamp": "2025-08-17T15:49:06.434Z",
+    "isAdmin": true,
+    "avatarUrl": "/avatars/bYj1HGyBOeBhs4QrHkdMU_1755445714090.jpg",
+    "accentColor": "#eb4d4b"
   }
 ]
